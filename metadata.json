@@ -1,0 +1,6 @@
+{
+  "name": "THLIF",
+  "description": "منصة THLIF للمانجا والمانهوا بتصميم 2D، مع المجتمع، الإشعارات، إحصائيات القراءة، وإعدادات مرتبة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

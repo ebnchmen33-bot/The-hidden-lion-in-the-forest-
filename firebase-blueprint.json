@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated THLIF user profile, avatar banner/frame preferences, and synced manga library IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name (1-60 chars)." },
+        "handle": { "type": "string", "description": "User handle (1-40 chars)." },
+        "bio": { "type": "string", "description": "Optional short bio (<=240 chars)." },
+        "photoUrl": { "type": "string", "description": "Optional remote HTTPS profile image URL (<=500 chars)." },
+        "bannerUrl": { "type": "string", "description": "Optional banner URL or preset ID (<=500 chars)." },
+        "frameId": { "type": "string", "description": "Selected avatar frame ID (<=60 chars)." },
+        "frameColorHex": { "type": "string", "description": "Hex color for colorable frames (<=16 chars)." },
+        "profileTitle": { "type": "string", "description": "Selected profile badge title (<=40 chars)." },
+        "libraryIds": { "type": "array", "description": "Up to 200 synced manga ID strings." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set once via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "handle", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private per-user profile document storing appearance preferences and synced manga library IDs."
+    }
+  }
+}
